@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magnetic Asteroid Shepherd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Exo+2:wght@500;600;700;800;900&family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="c"></canvas>
+
+    <!-- ================= PLAY HUD (matches design mockup) ================= -->
+    <div id="hud" class="hidden">
+      <div id="hud-tl">
+        <img src="assets/ui/title_badge.png" alt="Magnetic Asteroid Shepherd" id="title-badge" />
+        <div id="race-meta">
+          <div class="meta-lap">Lap <b id="hud-lap">1</b>/<span id="hud-lap-max">3</span></div>
+          <div class="meta-pos">Position: <b id="hud-pos">1st</b> / <span id="hud-field">8</span></div>
+          <div class="meta-time"><span class="clock-ico">⏱</span> <span id="hud-time">00:00.00</span></div>
+        </div>
+      </div>
+
+      <div id="hud-tr">
+        <div id="score-block">
+          <div id="hud-score">0 PTS</div>
+          <div id="hud-mult">x1.0</div>
+        </div>
+        <div id="shield-block">
+          <div class="shield-lab">Shield Integrity</div>
+          <div class="shield-row">
+            <div class="shield-track"><i id="bar-shield"></i></div>
+            <span id="hud-shield">100%</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="hud-bl">
+        <div id="radar-wrap">
+          <canvas id="radar" width="220" height="220"></canvas>
+        </div>
+      </div>
+
+      <div id="hud-bc">
+        <div id="speedo">
+          <img src="assets/ui/speedo_bezel.png" alt="" id="speedo-bezel" />
+          <div id="speedo-face">
+            <div id="hud-speed">0</div>
+            <div id="speed-unit">KM/H</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="hud-br">
+        <div class="br-lab">Magnetic Flux</div>
+        <div class="br-track flux"><i id="bar-flux"></i></div>
+        <div class="br-lab warn">Parasitic Corruption / Overheat risk</div>
+        <div class="br-track corr"><i id="bar-corr"></i></div>
+        <div id="boost-warn" class="hidden"><span id="hud-corr-pct">0%</span> Critical Boost active</div>
+      </div>
+
+      <div id="toast" class="hidden"></div>
+      <div id="hit-flash"></div>
+    </div>
+
+    <!-- ================= MENU ================= -->
+    <div id="menu">
+      <div class="menu-card">
+        <img src="assets/ui/title_badge.png" alt="Magnetic Asteroid Shepherd" class="menu-badge" />
+        <div class="menu-sub">3D NEON CIRCUIT · PARASITIC BOOST RACING</div>
+        <p class="menu-blurb">
+          Shepherd asteroids with your magnetic tether. Grab
+          <b>parasitic power-ups</b> for brutal speed — they also
+          corrupt your core and will overheat you if you get greedy.
+        </p>
+        <button id="btn-play" type="button">ENGAGE MAGNETS</button>
+        <div class="menu-controls">
+          <div><kbd>A</kbd> <kbd>D</kbd> / arrows — steer · <kbd>W</kbd> <kbd>S</kbd> throttle</div>
+          <div><kbd>Space</kbd> / hold click — magnetic shepherd</div>
+          <div><kbd>Shift</kbd> parasitic boost dump · <kbd>Esc</kbd> pause</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= RESULTS ================= -->
+    <div id="results" class="hidden">
+      <div class="menu-card">
+        <div id="res-lockup">
+          <div class="t-line t-cyan" id="res-head">FINISH</div>
+        </div>
+        <div class="menu-sub" id="res-sub">LAP 3 COMPLETE</div>
+        <div class="res-grid">
+          <div>PLACE <b id="res-pos">1st</b></div>
+          <div>TIME <b id="res-time">00:00.00</b></div>
+          <div>SCORE <b id="res-score">0</b></div>
+          <div>SHEPHERDED <b id="res-herd">0</b></div>
+        </div>
+        <button id="btn-again" type="button">RACE AGAIN</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
